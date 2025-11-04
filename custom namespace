@@ -1,0 +1,38 @@
+Aim:To demonstrate the use of custom name spaces in C++
+Program: #include <iostream>
+using namespace std;
+
+// Define a custom namespace
+namespace MathOperations {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+// Another custom namespace
+namespace Display {
+    void showResult(int result) {
+        cout << "Result: " << result << endl;
+    }
+}
+
+int main() {
+    int x = 5, y = 3;
+
+    // Using functions from custom namespaces
+    int sum = MathOperations::add(x, y);
+    int product = MathOperations::multiply(x, y);
+
+    Display::showResult(sum);      // Output: Result: 8
+    Display::showResult(product);  // Output: Result: 15
+
+    return 0;
+}
+
+Output:
+Result:8
+Result:15
